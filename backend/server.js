@@ -16,20 +16,9 @@ const { subscribeLimiter, loginLimiter } = require('./middleware/rateLimiter');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI, {
-    useNewUrlParser: true,
-    useUnifiedTopology: true
-}).then(() => {
-    console.log('Connected to MongoDB');
-    ensureAdminExists();
-}).catch(err => {
-    console.error('MongoDB connection error:', err);
-});
-
 // Middleware
 app.use(cors({
-    origin: 'http://localhost:5000', // or whatever port your frontend is running on
+    origin: 'https://ttrpgteacher.com', // port frontend runs on
     methods: ['POST', 'GET', 'PUT'],
     credentials: true
 }));
@@ -209,15 +198,14 @@ app.post('/admin/subscribers/:id/resend-verification', authMiddleware, async (re
 async function start() {
     try {
         console.log('Connecting to MongoDB...');
-        // await the mongoose connection before doing any DB work
+        // connect to mongoose before starting
         await mongoose.connect(process.env.MONGODB_URI, {
-            // mongoose 7+ uses sensible defaults, but explicit options are harmless
             useNewUrlParser: true,
             useUnifiedTopology: true
         });
         console.log('Connected to MongoDB');
 
-        // Now it's safe to create initial admin user (DB is available)
+        // Check to see if database exists before creating admin
         await ensureAdminExists();
 
         const server = app.listen(PORT, () => {
