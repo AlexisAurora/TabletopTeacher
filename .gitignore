@@ -1,4 +1,4 @@
-﻿# Default ignored files
+# Default ignored files
 /shelf/
 /workspace.xml
 # Rider ignored files
@@ -13,3 +13,8 @@
 /dataSources.local.xml
 # Editor-based HTTP Client requests
 /httpRequests/
+.env
+.env.*
+!.env.example
+node_modules/
+.idea/
