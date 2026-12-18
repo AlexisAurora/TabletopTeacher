@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Helper</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tabletop Teacher</title>
     <link rel="stylesheet" href="InkFiles/style.css">
     <script>
         // Configure the mailing list endpoint
@@ -10,64 +11,67 @@
     </script>
 </head>
 <body>
-    <div class="mailing-list-container">
-        <form id="mailing-list-form" onsubmit="return handleMailingListSubmit(event)">
-            <label for="email">Join our mailing list for updates:</label>
-            <div class="input-group">
-                <input type="email" id="email" name="email" placeholder="Enter your email address" required aria-describedby="emailHelp">
-                <button type="submit">Subscribe</button>
-            </div>
-            <!-- Inline feedback element for validation or success messages -->
-            <div id="mailing-feedback" class="ml-error" role="status" aria-live="polite"></div>
-        </form>
-    </div>
-    <div class="hero-section">
+    <header class="hero-section">
         <h1>Tabletop Teacher</h1>
-        <p class="hero-text">Craft engaging D&D sessions with powerful tools designed for game masters</p>
-    </div>
+        <p class="hero-text">Craft engaging D&amp;D sessions with powerful tools designed for game masters.</p>
+    </header>
 
-    <div class="feature-grid">
-        <a href="generator.html" class="feature-card">
+    <main class="quest-board" aria-label="Quest board">
+        <a href="generator.html" class="notice">
             <div class="icon">📝</div>
             <h2>Session Generator</h2>
-            <p>Create compelling D&D sessions with our interactive generator. Includes monsters, hooks, and more.</p>
+            <p>Drag and drop your way to a full session: setting, hook, NPC, monster, and difficulty.</p>
+            <span class="reward">Ready to use</span>
         </a>
-        
-        <a href="InkFiles/ink.html" class="feature-card">
+
+        <a href="InkFiles/ink.html" class="notice">
             <div class="icon">🎲</div>
             <h2>Learn to Play</h2>
-            <p>Get ready to adventure with friends.</p>
+            <p>New to the table? Build a first character and step into a short adventure with friends.</p>
+            <span class="reward">Ready to use</span>
         </a>
 
-        <a href="InkFiles/hooks-editor.html" class="feature-card">
+        <a href="InkFiles/hooks-editor.html" class="notice">
             <div class="icon">🗝️</div>
             <h2>Hooks Editor</h2>
-            <p>Create and manage custom story hooks to jumpstart your adventures.</p>
+            <p>Write and manage your own story hooks to jumpstart any adventure.</p>
+            <span class="reward">Ready to use</span>
         </a>
 
-        <a href="campaign-notes.html" class="feature-card coming-soon">
+        <a href="campaign-notes.html" class="notice coming-soon">
+            <span class="coming-soon-badge">Coming soon</span>
             <div class="icon">📔</div>
             <h2>Campaign Notes</h2>
-            <p>Organize your campaign with structured templates for sessions, NPCs, and locations.</p>
-            <span class="coming-soon-badge">Coming Soon</span>
+            <p>Keep sessions, NPCs, and locations organized with structured templates.</p>
         </a>
 
-        <a href="encounter-calculator.html" class="feature-card coming-soon">
+        <a href="encounter-calculator.html" class="notice coming-soon">
+            <span class="coming-soon-badge">Coming soon</span>
             <div class="icon">⚔️</div>
             <h2>Encounter Calculator</h2>
-            <p>Design balanced combat encounters with our interactive difficulty calculator.</p>
-            <span class="coming-soon-badge">Coming Soon</span>
+            <p>Balance combat encounters against your party with an interactive difficulty meter.</p>
         </a>
 
-        <a href="#resources" class="feature-card coming-soon">
+        <a href="#resources" class="notice coming-soon">
+            <span class="coming-soon-badge">Coming soon</span>
             <div class="icon">📚</div>
             <h2>Learn to GM</h2>
-            <p>Access our collection of tools, guides, and references for game masters.</p>
-            <span class="coming-soon-badge">Coming Soon</span>
+            <p>Guides, tools, and references for running your first game.</p>
         </a>
-    </div>
 
-    <!-- Add mailing list functionality -->
+        <section class="notice sign-up mailing-list-container">
+            <h2>Join the guild</h2>
+            <form id="mailing-list-form" onsubmit="return handleMailingListSubmit(event)">
+                <label for="email">Get an email when new tools are posted.</label>
+                <div class="input-group">
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required aria-describedby="mailing-feedback">
+                    <button type="submit">Subscribe</button>
+                </div>
+                <div id="mailing-feedback" class="ml-error" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+    </main>
+
     <script src="js/mailing.js"></script>
 </body>
 </html>
